@@ -2,7 +2,6 @@ package com.arjun.visitlog
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -44,7 +43,6 @@ private fun VisitLog(viewModel: VisitViewModel = viewModel()) {
     }
 
     if (showForm) {
-        BackHandler { showForm = false }
         LogVisitScreen(
             onSave = { shopName, outcome, note ->
                 viewModel.save(shopName, outcome, note, onSaved = { showForm = false })
