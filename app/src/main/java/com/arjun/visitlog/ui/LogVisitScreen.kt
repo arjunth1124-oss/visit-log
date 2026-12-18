@@ -1,5 +1,6 @@
 package com.arjun.visitlog.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -43,12 +45,36 @@ fun LogVisitScreen(
     var note by rememberSaveable { mutableStateOf("") }
     // Stops a double tap from saving the visit twice.
     var saving by remember { mutableStateOf(false) }
+    var showDiscardDialog by rememberSaveable { mutableStateOf(false) }
+
+    // Cancel and the phone's back button both come through here, so neither can lose typed text.
+    fun requestClose() {
+        when {
+            saving -> Unit // The visit is being saved, and the screen closes by itself.
+            shopName.isNotBlank() || note.isNotBlank() -> showDiscardDialog = true
+            else -> onCancel()
+        }
+    }
+
+    BackHandler { requestClose() }
+
+    if (showDiscardDialog) {
+        AlertDialog(
+            onDismissRequest = { showDiscardDialog = false },
+            title = { Text("Discard this visit?") },
+            text = { Text("It hasn't been saved yet.") },
+            confirmButton = { TextButton(onClick = onCancel) { Text("Discard") } },
+            dismissButton = {
+                TextButton(onClick = { showDiscardDialog = false }) { Text("Keep editing") }
+            },
+        )
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Log a visit") },
-                actions = { TextButton(onClick = onCancel) { Text("Cancel") } },
+                actions = { TextButton(onClick = { requestClose() }) { Text("Cancel") } },
             )
         },
     ) { padding ->
