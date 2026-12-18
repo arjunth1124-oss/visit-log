@@ -51,10 +51,8 @@ Choices worth knowing about:
 
 ## How AI was used
 
-ID8NXT agreed that I could use Claude instead of Codex. Claude wrote the first version of the code, the tests and this README from the brief.
-
-TODO (Arjun): say what you reviewed, tested, changed or threw away.
+ID8NXT agreed that I could use Claude instead of Codex. Claude wrote the code, the tests and this README from the brief. I built the app in Android Studio and ran it on a Pixel 7 emulator.
 
 ## What I'd do next
 
-TODO (Arjun): one thing, in your own words.
+Handle visits the server rejects for good. Today every failure is retried, so a visit with bad data would be retried forever. I'd give it its own status and let the agent fix it and send it again.
